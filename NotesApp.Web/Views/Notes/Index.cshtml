@@ -1,0 +1,30 @@
+@model IEnumerable<NotesApp.Data.Models.Note>
+@{
+    ViewData["Title"] = "Notes";
+}
+<h1>Notes</h1>
+<a class="btn btn-primary mb-3" asp-action="Create">Create Notes</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Content</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var note in Model)
+    {
+        <tr>
+            <td>@note.Title</td>
+            <td>@note.Content</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@note.Id" class="btn btn-sm btn-secondary">Edit</a>
+                <form asp-action="Delete" asp-route-id="@note.Id" method="post" style="display:inline">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this note?');">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
